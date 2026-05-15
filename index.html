@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inicio - MaterLife</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --azul-oscuro:    #002f6c;
+            --azul-principal: #0056b3;
+            --azul-medio:     #1a73e8;
+            --azul-claro:     #4a9fd4;
+            --azul-suave:     #e8f1fb;
+            --azul-borde:     #b8d4f0;
+            --blanco:         #ffffff;
+            --texto:          #1a2a3a;
+        }
+        body { scroll-behavior: smooth; font-family: 'Segoe UI', sans-serif; color: var(--texto); }
+
+        /* NAVBAR */
+        .navbar { background: var(--azul-oscuro) !important; box-shadow: 0 2px 12px rgba(0,47,108,.3); }
+        .navbar-brand { color: var(--blanco) !important; font-size: 1.4rem; letter-spacing: 1px; }
+        .nav-link { color: rgba(255,255,255,.85) !important; transition: color .2s; }
+        .nav-link:hover, .nav-link.active { color: var(--blanco) !important; font-weight: 600; }
+
+        /* BOTONES */
+        .btn-azul { background: var(--azul-principal); color: white; border: none; border-radius: 8px; transition: all .3s; }
+        .btn-azul:hover { background: var(--azul-oscuro); color: white; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,86,179,.35); }
+        .btn-azul-outline { border: 2px solid var(--azul-principal); color: var(--azul-principal); background: transparent; border-radius: 8px; transition: all .3s; }
+        .btn-azul-outline:hover { background: var(--azul-principal); color: white; }
+
+        /* HERO */
+        .hero-section { min-height: 80vh; background: linear-gradient(135deg, var(--azul-suave) 0%, var(--blanco) 100%); }
+
+        /* TÍTULO ANIMADO */
+        .MaterLife-title {
+            --border-right: 6px; --animation-color: var(--azul-principal);
+            --fs-size: clamp(2.8rem, 8vw, 4.5rem);
+            font-size: var(--fs-size); font-family: 'Segoe UI', sans-serif; font-weight: 800;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: transparent; -webkit-text-stroke: 1px rgba(0,86,179,.25);
+            position: relative; display: inline-block; line-height: 1.2; cursor: default;
+        }
+        .MaterLife-title .hover-text {
+            position: absolute; box-sizing: border-box; color: var(--animation-color);
+            width: 0%; inset: 0; border-right: var(--border-right) solid var(--animation-color);
+            overflow: hidden; transition: .5s; -webkit-text-stroke: 1px var(--animation-color);
+        }
+        .MaterLife-title:hover .hover-text { width: 100%; filter: drop-shadow(0 0 20px var(--animation-color)); }
+
+        /* SLIDER */
+        .img-placeholder { background: var(--azul-suave); border: 2px solid var(--azul-borde); border-radius: 20px; width: 100%; height: 400px; position: relative; overflow: hidden; }
+        .img-placeholder img { position: absolute; top:0; left:0; width:100%; height:100%; object-fit: cover; opacity:0; transform: scale(1.1); transition: opacity 2s ease-in-out, transform 6s ease-in-out; }
+        .img-placeholder img.active { opacity:1; transform: scale(1); }
+
+        /* CARDS */
+        .card { transition: transform .3s, box-shadow .3s; border: 1px solid var(--azul-borde) !important; }
+        .card:hover { transform: translateY(-6px); box-shadow: 0 10px 28px rgba(0,86,179,.15) !important; }
+        .card .bi { color: var(--azul-principal) !important; }
+
+        /* UTIL */
+        .bg-azul-suave { background-color: var(--azul-suave) !important; }
+        .icon-azul { color: var(--azul-principal) !important; }
+        .badge-azul { background-color: var(--azul-principal) !important; }
+        .badge-azul-claro { background-color: var(--azul-claro) !important; }
+
+        /* TESTIMONIOS */
+        .testimonio-card { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,86,179,.1); border-left: 4px solid var(--azul-principal); }
+        .img-placeholder-small { background: var(--azul-suave); border: 1px solid var(--azul-borde); border-radius: 50%; padding: 10px; display: inline-flex; align-items: center; justify-content: center; }
+
+        /* BLUE FORM */
+        .blue-form-container { display: flex; justify-content: center; }
+        .blue-form { width: 100%; max-width: 520px; padding: 32px; background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-principal)); border-radius: 20px; box-shadow: 0 12px 40px rgba(0,47,108,.4); }
+        .blue-form-label { display: block; color: rgba(255,255,255,.75); font-size: 11px; font-weight: 700; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .5px; }
+        .blue-form-input, .blue-form-textarea, .blue-form-select { width: 100%; padding: 12px 16px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 10px; color: white; font-size: 15px; transition: all .3s; outline: none; }
+        .blue-form-input::placeholder { color: rgba(255,255,255,.5); }
+        .blue-form-input:focus, .blue-form-textarea:focus, .blue-form-select:focus { background: rgba(255,255,255,.18); border-color: var(--azul-claro); box-shadow: 0 0 0 3px rgba(74,159,212,.3); }
+        .blue-form-textarea { height: 80px; resize: none; }
+        .blue-form-select option { background: var(--azul-oscuro); color: white; }
+        .blue-form-group { margin-bottom: 16px; }
+        .blue-form-button { width: 100%; padding: 14px; background: white; color: var(--azul-oscuro); border: none; border-radius: 10px; font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-top: 10px; cursor: pointer; transition: all .3s; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+        .blue-form-button:hover { transform: translateY(-2px); background: var(--azul-suave); }
+
+        /* FOOTER */
+        footer { background: var(--azul-oscuro) !important; }
+        footer a { color: var(--azul-claro) !important; text-decoration: none; }
+        footer a:hover { color: white !important; text-decoration: underline; }
+
+        /* CHAT */
+        #chat-toggle { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; background: var(--azul-principal); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2000; font-size: 1.8rem; color: white; box-shadow: 0 4px 20px rgba(0,86,179,.5); transition: all .3s; }
+        #chat-toggle:hover { background: var(--azul-oscuro); transform: scale(1.1); }
+        #chat-window { position: fixed; bottom: 100px; right: 30px; width: 360px; max-height: 500px; display: none; flex-direction: column; z-index: 2000; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,47,108,.3); }
+        .typing-indicator span { display: inline-block; width: 8px; height: 8px; background: var(--azul-claro); border-radius: 50%; margin: 0 2px; animation: bounce 1.2s infinite; }
+        .typing-indicator span:nth-child(2) { animation-delay: .2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: .4s; }
+        @keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+        /* MODAL AUTH */
+        #authModal .modal-header { background: var(--azul-oscuro); color: white; }
+        #authModal .modal-header .btn-close { filter: invert(1); }
+        .auth-tab { flex: 1; padding: 10px; text-align: center; cursor: pointer; border: none; background: var(--azul-suave); color: var(--azul-oscuro); font-weight: 600; transition: all .2s; }
+        .auth-tab.active-tab { background: var(--azul-principal); color: white; }
+        .auth-tab:first-child { border-radius: 8px 0 0 8px; }
+        .auth-tab:last-child  { border-radius: 0 8px 8px 0; }
+
+        /* USER BADGE NAVBAR */
+        #userBadge { display: none; color: white; font-weight: 600; background: rgba(255,255,255,.15); border-radius: 20px; padding: 4px 14px; align-items: center; gap: 8px; }
+        #userBadge .logout-btn { cursor: pointer; font-size: .75rem; opacity: .7; transition: opacity .2s; }
+        #userBadge .logout-btn:hover { opacity: 1; }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <nav class="navbar navbar-expand-sm sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#inicio"><i class="bi bi-heart-pulse me-1"></i>MaterLife</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+            </button>
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between" id="navbarMain">
+                <ul class="navbar-nav flex-grow-1 justify-content-end align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quienes-somos">Quiénes Somos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#citas">Agenda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonios">Testimonios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    <li class="nav-item ms-2">
+                        <div id="userBadge">
+                            <i class="bi bi-person-circle"></i>
+                            <span id="userNameDisplay"></span>
+                            <span class="logout-btn" onclick="cerrarSesion()" title="Cerrar sesión"><i class="bi bi-box-arrow-right"></i></span>
+                        </div>
+                        <button id="loginBtn" class="btn btn-sm" style="border:1px solid rgba(255,255,255,.5);color:white;background:rgba(255,255,255,.1)" data-bs-toggle="modal" data-bs-target="#authModal">
+                            <i class="bi bi-person me-1"></i>Iniciar sesión
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main role="main">
+
+    <div id="alertaMensaje" class="alert alert-dismissible fade show m-3" role="alert" style="display:none;border-left:4px solid var(--azul-principal);background:var(--azul-suave);color:var(--azul-oscuro)">
+        <span id="alertaTexto"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- INICIO -->
+    <section id="inicio" class="hero-section d-flex align-items-center">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="MaterLife-title">
+                        <span class="actual-text">&nbsp;MaterLife&nbsp;</span>
+                        <span aria-hidden="true" class="hover-text">&nbsp;MaterLife&nbsp;</span>
+                    </h1>
+                    <p class="lead text-secondary mt-2">"Acompañamiento emocional y médico durante el embarazo y posparto"</p>
+                    <div class="mt-4 d-flex flex-wrap gap-2">
+                        <a href="#citas" class="btn btn-azul px-4 py-2">Solicitar apoyo</a>
+                        <a href="#citas" class="btn btn-azul px-4 py-2">Agendar cita</a>
+                        <a href="#servicios" class="btn btn-azul-outline px-4 py-2">Conocer servicios</a>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center mt-4 mt-md-0">
+                    <div class="img-placeholder" id="hero-slider">
+                        <img src="mama1.jpg" alt="Acompañamiento 1" class="active">
+                        <img src="mama2.jpg" alt="Acompañamiento 2">
+                        <img src="mama3.jpg" alt="Acompañamiento 3">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIÉNES SOMOS -->
+    <section id="quienes-somos" class="py-5 bg-azul-suave">
+        <div class="container text-center">
+            <h2 class="mb-4" style="color:var(--azul-oscuro)">Quiénes Somos</h2>
+            <div class="row g-4">
+                <div class="col-md-4"><div class="p-4"><i class="bi bi-bullseye fs-1 icon-azul mb-3 d-block"></i><h3>Misión</h3><p>Brindar estabilidad emocional y médica a las familias durante el embarazo y el posparto.</p></div></div>
+                <div class="col-md-4"><div class="p-4"><i class="bi bi-eye fs-1 icon-azul mb-3 d-block"></i><h3>Visión</h3><p>Ser el referente en prevención de depresión posparto en México.</p></div></div>
+                <div class="col-md-4"><div class="p-4"><i class="bi bi-heart fs-1 icon-azul mb-3 d-block"></i><h3>Valores</h3><p>Empatía, Prevención, Acompañamiento, Confianza.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5" style="color:var(--azul-oscuro)">Nuestros Servicios</h2>
+            <div class="row g-4">
+                <div class="col-md-4"><div class="card h-100 shadow-sm border-0"><div class="card-body text-center"><i class="bi bi-heart-pulse fs-1"></i><h5 class="card-title mt-3">Atención Psicológica</h5><p class="card-text">Terapias individuales y familiares enfocadas en el bienestar emocional durante el embarazo y posparto.</p></div></div></div>
+                <div class="col-md-4"><div class="card h-100 shadow-sm border-0"><div class="card-body text-center"><i class="bi bi-person-hearts fs-1"></i><h5 class="card-title mt-3">Acompañamiento Posparto</h5><p class="card-text">Seguimiento personalizado para madres y familias en la etapa posterior al parto.</p></div></div></div>
+                <div class="col-md-4"><div class="card h-100 shadow-sm border-0"><div class="card-body text-center"><i class="bi bi-camera-video fs-1"></i><h5 class="card-title mt-3">Consultas en Línea</h5><p class="card-text">Videollamadas con especialistas desde la comodidad de tu hogar.</p></div></div></div>
+                <div class="col-md-4"><div class="card h-100 shadow-sm border-0"><div class="card-body text-center"><i class="bi bi-people fs-1"></i><h5 class="card-title mt-3">Grupos de Apoyo</h5><p class="card-text">Espacios grupales donde las mamás comparten experiencias y se apoyan mutuamente.</p></div></div></div>
+                <div class="col-md-4"><div class="card h-100 shadow-sm border-0"><div class="card-body text-center"><i class="bi bi-journal-medical fs-1"></i><h5 class="card-title mt-3">Orientación Médica</h5><p class="card-text">Asesoría médica especializada en salud materna e infantil con enfoque preventivo.</p></div></div></div>
+                <div class="col-md-4"><div class="card h-100 shadow-sm border-0"><div class="card-body text-center"><i class="bi bi-book fs-1"></i><h5 class="card-title mt-3">Talleres y Recursos</h5><p class="card-text">Materiales educativos y talleres prácticos sobre crianza, lactancia y bienestar familiar.</p></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CITAS -->
+    <section id="citas" class="py-5 bg-azul-suave">
+        <div class="container">
+            <h2 class="text-center mb-4" style="color:var(--azul-oscuro)">Agendar Cita</h2>
+            <div class="blue-form-container">
+                <form class="blue-form" id="formCita">
+                    <div class="blue-form-group">
+                        <label class="blue-form-label">Nombre Completo</label>
+                        <input class="blue-form-input" type="text" name="nombre" placeholder="Tu nombre completo" required />
+                    </div>
+                    <div class="blue-form-group">
+                        <label class="blue-form-label">Email</label>
+                        <input class="blue-form-input" type="email" name="email" placeholder="correo@ejemplo.com" required />
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="blue-form-group">
+                                <label class="blue-form-label">Modalidad</label>
+                                <select name="modalidad" class="blue-form-select">
+                                    <option value="presencial">Presencial</option>
+                                    <option value="videollamada">En línea</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="blue-form-group">
+                                <label class="blue-form-label">Fecha</label>
+                                <input class="blue-form-input" type="date" name="fecha" required />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="blue-form-group">
+                        <label class="blue-form-label">Mensaje</label>
+                        <textarea class="blue-form-textarea" name="mensaje" placeholder="¿Cómo podemos ayudarte?"></textarea>
+                    </div>
+                    <button class="blue-form-button" type="submit"><i class="bi bi-calendar-check me-2"></i>Confirmar Cita</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5" style="color:var(--azul-oscuro)">Blog y Recursos</h2>
+            <div class="row g-4">
+                <div class="col-md-4"><div class="card h-100 shadow-sm border-0"><div class="card-body"><span class="badge badge-azul mb-2">Posparto</span><h5 class="card-title">¿Cómo reconocer la depresión posparto?</h5><p class="card-text text-muted">Señales tempranas y pasos a seguir para buscar ayuda a tiempo.</p><a href="#" class="btn btn-sm btn-azul-outline mt-2">Leer más</a></div></div></div>
+                <div class="col-md-4"><div class="card h-100 shadow-sm border-0"><div class="card-body"><span class="badge badge-azul-claro mb-2">Embarazo</span><h5 class="card-title">Bienestar emocional durante el embarazo</h5><p class="card-text text-muted">Estrategias para cuidar tu salud mental en cada trimestre.</p><a href="#" class="btn btn-sm btn-azul-outline mt-2">Leer más</a></div></div></div>
+                <div class="col-md-4"><div class="card h-100 shadow-sm border-0"><div class="card-body"><span class="badge badge-azul mb-2">Familia</span><h5 class="card-title">El papel de la pareja en el posparto</h5><p class="card-text text-muted">Cómo involucrar a la familia para un acompañamiento efectivo.</p><a href="#" class="btn btn-sm btn-azul-outline mt-2">Leer más</a></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section id="testimonios" class="py-5 bg-azul-suave">
+        <div class="container">
+            <h2 class="text-center mb-5" style="color:var(--azul-oscuro)">Testimonios</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonio-card h-100">
+                        <div class="img-placeholder-small mb-3"><img src="mama1.jpg" alt="Fernanda L." style="width:50px;height:50px;border-radius:50%;object-fit:cover;"></div>
+                        <p class="fst-italic">"Las sesiones de terapia me dieron las herramientas para ser una mejor mamá y persona."</p>
+                        <p><strong>- Fernanda L.</strong></p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonio-card h-100">
+                        <div class="img-placeholder-small mb-3"><img src="mama2.jpg" alt="María G." style="width:50px;height:50px;border-radius:50%;object-fit:cover;"></div>
+                        <p class="fst-italic">"El acompañamiento en el posparto fue fundamental para mi tranquilidad y la de mi bebé."</p>
+                        <p><strong>- María G.</strong></p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonio-card h-100">
+                        <div class="img-placeholder-small mb-3"><img src="mama3.jpg" alt="Lucía M." style="width:50px;height:50px;border-radius:50%;object-fit:cover;"></div>
+                        <p class="fst-italic">"Gracias a los grupos de apoyo entendí que no estaba sola en este proceso."</p>
+                        <p><strong>- Lucía M.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5" style="color:var(--azul-oscuro)">Contacto</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4 text-center"><i class="bi bi-telephone-fill fs-1 icon-azul mb-3 d-block"></i><h5>Teléfono</h5><p>(614) 000-0000</p></div>
+                <div class="col-md-4 text-center"><i class="bi bi-envelope-fill fs-1 icon-azul mb-3 d-block"></i><h5>Correo</h5><p>contacto@materlife.com</p></div>
+                <div class="col-md-4 text-center"><i class="bi bi-geo-alt-fill fs-1 icon-azul mb-3 d-block"></i><h5>Ubicación</h5><p>Chihuahua, México</p></div>
+            </div>
+            <div class="row justify-content-center mt-4">
+                <div class="col-auto d-flex gap-2 flex-wrap">
+                    <a href="#" class="btn btn-azul"><i class="bi bi-facebook me-1"></i>Facebook</a>
+                    <a href="https://www.instagram.com/diazisaacleon/" target="_blank" class="btn btn-azul"><i class="bi bi-instagram me-1"></i>Instagram</a>
+                    <a href="#" class="btn btn-azul"><i class="bi bi-whatsapp me-1"></i>WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAT FLOTANTE -->
+    <div id="chat-toggle" title="Asistente MaterLife"><i class="bi bi-robot"></i></div>
+    <div id="chat-window" class="card shadow">
+        <div class="card-header text-white d-flex justify-content-between align-items-center" style="background:var(--azul-oscuro)">
+            <span class="fw-bold"><i class="bi bi-stars me-2"></i>Asistente MaterLife</span>
+            <button type="button" class="btn-close btn-close-white" id="close-chat"></button>
+        </div>
+        <div id="chat-messages" class="card-body" style="height:340px;overflow-y:auto;font-size:.9rem;background:#f0f5fc">
+            <div class="mb-2 text-start">
+                <span class="p-2 rounded d-inline-block border" style="background:white;max-width:90%">
+                    ¡Hola! Soy tu asistente de MaterLife 💙 ¿En qué puedo ayudarte hoy?
+                </span>
+            </div>
+        </div>
+        <div class="card-footer border-0 p-2" style="background:var(--azul-suave)">
+            <div class="input-group">
+                <input type="text" id="chat-input" class="form-control border-0" placeholder="Escribe tu duda aquí..." style="background:white">
+                <button class="btn btn-azul" id="send-chat"><i class="bi bi-send-fill"></i></button>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<!-- MODAL LOGIN / REGISTRO -->
+<div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold"><i class="bi bi-heart-pulse me-2"></i>MaterLife</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body px-4 pb-4">
+                <div class="d-flex mb-4">
+                    <button class="auth-tab active-tab" id="tabLogin" onclick="switchTab('login')">Iniciar sesión</button>
+                    <button class="auth-tab" id="tabRegistro" onclick="switchTab('registro')">Registrarse</button>
+                </div>
+                <div id="authMsg" class="alert d-none mb-3 py-2 small"></div>
+
+                <!-- LOGIN -->
+                <div id="formLoginWrapper">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-muted text-uppercase">Usuario</label>
+                        <input type="text" id="loginUser" class="form-control" placeholder="Ej: DIAZ">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-muted text-uppercase">Contraseña</label>
+                        <div class="input-group">
+                            <input type="password" id="loginPass" class="form-control" placeholder="••••••••">
+                            <button class="btn btn-outline-secondary" type="button" onclick="togglePass('loginPass',this)"><i class="bi bi-eye"></i></button>
+                        </div>
+                    </div>
+                    <button class="btn btn-azul w-100 py-2 mt-1" onclick="iniciarSesion()">
+                        <i class="bi bi-box-arrow-in-right me-2"></i>Entrar
+                    </button>
+                </div>
+
+                <!-- REGISTRO -->
+                <div id="formRegistroWrapper" style="display:none">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-muted text-uppercase">Nombre completo</label>
+                        <input type="text" id="regNombre" class="form-control" placeholder="Tu nombre">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-muted text-uppercase">Usuario</label>
+                        <input type="text" id="regUser" class="form-control" placeholder="Elige un usuario">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-muted text-uppercase">Contraseña</label>
+                        <div class="input-group">
+                            <input type="password" id="regPass" class="form-control" placeholder="Mínimo 4 caracteres">
+                            <button class="btn btn-outline-secondary" type="button" onclick="togglePass('regPass',this)"><i class="bi bi-eye"></i></button>
+                        </div>
+                    </div>
+                    <button class="btn btn-azul w-100 py-2 mt-1" onclick="registrarUsuario()">
+                        <i class="bi bi-person-plus me-2"></i>Crear cuenta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="py-4 mt-5">
+    <div class="container text-center">
+        <p class="mb-1" style="color:rgba(255,255,255,.75)">
+            &copy; 2026 - MaterLife. Creado por <a href="https://www.instagram.com/diazisaacleon/" target="_blank" class="fw-bold">Isaac León Díaz</a>.
+            Secretario: <a href="https://www.instagram.com/sinn_ombredeusario/" target="_blank" class="fw-bold">@sinn_ombredeusario</a>.
+            Asistente: <a href="https://www.instagram.com/l.aloo_rm/" target="_blank" class="fw-bold">@l.aloo_rm</a>.
+        </p>
+        <p class="mb-0 small" style="color:rgba(255,255,255,.5)">
+            <a href="#inicio">Inicio</a> · <a href="#quienes-somos">Quiénes Somos</a> · <a href="#servicios">Servicios</a> · <a href="#contacto">Contacto</a>
+        </p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script>
+
+// ── USUARIOS (localStorage) ──────────────────────────────────
+function getUsuarios() {
+    const data = localStorage.getItem('materlife_usuarios');
+    if (!data) {
+        const defaults = [{ usuario: 'DIAZ', nombre: 'Isaac Díaz', pass: '1234' }];
+        localStorage.setItem('materlife_usuarios', JSON.stringify(defaults));
+        return defaults;
+    }
+    return JSON.parse(data);
+}
+function guardarUsuarios(lista) {
+    localStorage.setItem('materlife_usuarios', JSON.stringify(lista));
+}
+
+// ── SESIÓN ───────────────────────────────────────────────────
+function getSesion()  { const s = sessionStorage.getItem('ml_sesion'); return s ? JSON.parse(s) : null; }
+function setSesion(u, n) { sessionStorage.setItem('ml_sesion', JSON.stringify({ usuario: u, nombre: n })); }
+function limpiarSesion() { sessionStorage.removeItem('ml_sesion'); }
+
+function actualizarUI() {
+    const s = getSesion();
+    if (s) {
+        document.getElementById('userNameDisplay').textContent = s.nombre || s.usuario;
+        document.getElementById('userBadge').style.display = 'flex';
+        document.getElementById('loginBtn').style.display = 'none';
+    } else {
+        document.getElementById('userBadge').style.display = 'none';
+        document.getElementById('loginBtn').style.display = '';
+    }
+}
+
+function cerrarSesion() {
+    limpiarSesion();
+    actualizarUI();
+    mostrarAlerta('Sesión cerrada. ¡Hasta pronto! 💙');
+}
+
+// ── TABS MODAL ───────────────────────────────────────────────
+function switchTab(tab) {
+    document.getElementById('authMsg').classList.add('d-none');
+    const esLogin = tab === 'login';
+    document.getElementById('formLoginWrapper').style.display   = esLogin ? '' : 'none';
+    document.getElementById('formRegistroWrapper').style.display = esLogin ? 'none' : '';
+    document.getElementById('tabLogin').classList.toggle('active-tab', esLogin);
+    document.getElementById('tabRegistro').classList.toggle('active-tab', !esLogin);
+}
+function authMsg(msg, tipo) {
+    const el = document.getElementById('authMsg');
+    el.className = `alert alert-${tipo} py-2 small`;
+    el.textContent = msg;
+    el.classList.remove('d-none');
+}
+
+// ── LOGIN ────────────────────────────────────────────────────
+function iniciarSesion() {
+    const usuario = document.getElementById('loginUser').value.trim().toUpperCase();
+    const pass    = document.getElementById('loginPass').value;
+    if (!usuario || !pass) { authMsg('Completa todos los campos.', 'warning'); return; }
+    const encontrado = getUsuarios().find(u => u.usuario === usuario && u.pass === pass);
+    if (encontrado) {
+        setSesion(encontrado.usuario, encontrado.nombre || encontrado.usuario);
+        actualizarUI();
+        bootstrap.Modal.getInstance(document.getElementById('authModal')).hide();
+        mostrarAlerta(`¡Bienvenido/a, ${encontrado.nombre || encontrado.usuario}! 💙`);
+        document.getElementById('loginUser').value = '';
+        document.getElementById('loginPass').value = '';
+    } else {
+        authMsg('Usuario o contraseña incorrectos.', 'danger');
+    }
+}
+
+// ── REGISTRO ─────────────────────────────────────────────────
+function registrarUsuario() {
+    const nombre  = document.getElementById('regNombre').value.trim();
+    const usuario = document.getElementById('regUser').value.trim().toUpperCase();
+    const pass    = document.getElementById('regPass').value;
+    if (!nombre || !usuario || !pass) { authMsg('Completa todos los campos.', 'warning'); return; }
+    if (pass.length < 4) { authMsg('La contraseña debe tener al menos 4 caracteres.', 'warning'); return; }
+    const usuarios = getUsuarios();
+    if (usuarios.find(u => u.usuario === usuario)) { authMsg('Ese usuario ya existe. Elige otro.', 'danger'); return; }
+    usuarios.push({ usuario, nombre, pass });
+    guardarUsuarios(usuarios);
+    authMsg('¡Cuenta creada! Ahora inicia sesión.', 'success');
+    setTimeout(() => switchTab('login'), 1400);
+}
+
+// ── TOGGLE PASS ──────────────────────────────────────────────
+function togglePass(id, btn) {
+    const inp = document.getElementById(id);
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    btn.innerHTML = show ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+}
+
+// ── ALERTA GLOBAL ────────────────────────────────────────────
+function mostrarAlerta(texto) {
+    document.getElementById('alertaTexto').textContent = texto;
+    const el = document.getElementById('alertaMensaje');
+    el.style.display = '';
+    $('html,body').animate({ scrollTop: 0 }, 400);
+    setTimeout(() => { el.style.display = 'none'; }, 5000);
+}
+
+// ── SMOOTH SCROLL ────────────────────────────────────────────
+$(document).ready(function () {
+    $('a.nav-link').on('click', function (e) {
+        if (this.hash !== '') {
+            e.preventDefault();
+            $('html,body').animate({ scrollTop: $(this.hash).offset().top - 70 }, 800);
+        }
+    });
+    actualizarUI();
+});
+
+// ── SECCIÓN ACTIVA ───────────────────────────────────────────
+$(window).scroll(function () {
+    var sd = $(window).scrollTop();
+    $('section').each(function (i) {
+        if ($(this).position().top <= sd + 100) {
+            $('.navbar-nav a.nav-link.active').removeClass('active');
+            $('.navbar-nav a.nav-link').eq(i).addClass('active');
+        }
+    });
+}).scroll();
+
+// ── FORMULARIO CITA ──────────────────────────────────────────
+$('#formCita').on('submit', function (e) {
+    e.preventDefault();
+    mostrarAlerta('¡Gracias ' + $('[name="nombre"]').val() + '! Tu cita ha sido enviada. 💙');
+    this.reset();
+});
+
+// ── SLIDER ───────────────────────────────────────────────────
+(function () {
+    var imgs = $('#hero-slider img'), current = 0;
+    setInterval(function () {
+        imgs.eq(current).removeClass('active');
+        current = (current + 1) % imgs.length;
+        imgs.eq(current).addClass('active');
+    }, 5000);
+})();
+
+// ── CHAT TOGGLE ──────────────────────────────────────────────
+$('#chat-toggle').click(function () {
+    var $w = $('#chat-window');
+    $w.is(':visible') ? $w.fadeOut() : $w.fadeIn().css('display', 'flex');
+});
+$('#close-chat').click(function () { $('#chat-window').fadeOut(); });
+
+// ── ASISTENTE IA (Claude API) ─────────────────────────────────
+var chatHistory = [];
+
+async function sendMessage() {
+    const input = $('#chat-input');
+    const text = input.val().trim();
+    if (!text) return;
+
+    $('#chat-messages').append(
+        `<div class="mb-2 text-end">
+            <span class="p-2 rounded d-inline-block" style="background:var(--azul-principal);color:white;max-width:85%">${text}</span>
+        </div>`
+    );
+    input.val('');
+    scrollChat();
+    chatHistory.push({ role: 'user', content: text });
+
+    const tid = 'typing-' + Date.now();
+    $('#chat-messages').append(
+        `<div class="mb-2 text-start" id="${tid}">
+            <span class="p-2 rounded d-inline-block border typing-indicator" style="background:white">
+                <span></span><span></span><span></span>
+            </span>
+        </div>`
+    );
+    scrollChat();
+
+    try {
+        // Simulación de respuesta del asistente
+        const simulatedReplies = [
+            "¡Hola! Soy tu asistente simulado de MaterLife. ¿En qué puedo ayudarte hoy?",
+            "Entiendo. Para un acompañamiento emocional, MaterLife ofrece terapias individuales y grupos de apoyo.",
+            "Si necesitas orientación médica, te podemos conectar con especialistas en salud materna e infantil.",
+            "Recuerda que soy un asistente simulado y no puedo dar diagnósticos. Para emergencias, contacta a un profesional.",
+            "MaterLife se enfoca en el bienestar durante el embarazo y posparto. ¿Tienes alguna pregunta específica sobre nuestros servicios?",
+            "Estamos aquí para brindarte apoyo con un tono cálido y empático. ¿Hay algo más en lo que pueda asistirte?"
+        ];
+        const reply = simulatedReplies[Math.floor(Math.random() * simulatedReplies.length)];
+
+        // Simular un tiempo de respuesta
+        await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 1000)); // 1-2 segundos de delay
+
+        chatHistory.push({ role: 'assistant', content: reply });
+        $(`#${tid}`).replaceWith(
+            `<div class="mb-2 text-start">
+                <span class="p-2 rounded d-inline-block border" style="background:white;max-width:90%;white-space:pre-wrap">${reply}</span>
+            </div>`
+        );
+    } catch (e) {
+        // En un asistente simulado, este catch solo se activaría por errores de JavaScript internos.
+        console.error("Error en el asistente simulado:", e);
+        $(`#${tid}`).replaceWith(`<div class="mb-2 text-center small text-danger">Error interno del asistente simulado.</div>`);
+    }
+    scrollChat();
+}
+
+function scrollChat() { var el = document.getElementById('chat-messages'); el.scrollTop = el.scrollHeight; }
+$('#send-chat').click(sendMessage);
+$('#chat-input').keypress(function (e) { if (e.which === 13) sendMessage(); });
+
+</script>
+</body>
+</html>
